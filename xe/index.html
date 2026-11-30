@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- Vỏ app LỘ TRÌNH XE NVT – vỏ v1.0.0 (30/11/2026). Không chứa link app, mã link hay dữ liệu: link Google + mã link nằm trong
+     đường dẫn anh Văn gửi riêng cho lái xe (?u=…&xe=…). Mã link sai / đã đổi / đã tắt thì trang Google không trả số liệu. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6b35">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Xe NVT">
+<title>Xe NVT</title>
+<!-- manifest KHÔNG có start_url: lưu ra màn hình chính thì mở lại đúng đường dẫn đang mở (giữ ?u=…&xe=…) – cả Android lẫn iPhone -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #f3f5ef; overflow: hidden; }
+  #cho { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 17px system-ui, sans-serif; color: #1f6b35; text-align: center; padding: 20px; box-sizing: border-box; }
+  #cho img { width: 130px; margin-bottom: 14px; border-radius: 24px; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+</style>
+</head>
+<body>
+<div id="cho"><img src="icon-192.png" alt=""><div id="chu">Đang mở lộ trình xe…</div></div>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search), u = q.get('u') || '', xe = q.get('xe') || '';
+    // chỉ nhúng trang ứng dụng web Google Apps Script
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u) || !/^[A-Za-z0-9]{16,64}$/.test(xe)) {
+      document.getElementById('chu').innerHTML = 'Mở bằng <b>link lộ trình xe</b> anh Văn gửi qua Zalo.<br><br>Mở link đó xong mới lưu ra màn hình chính.';
+      return;
+    }
+    var f = document.createElement('iframe');
+    f.title = 'Lộ trình xe';
+    f.src = u + '?xe=' + encodeURIComponent(xe);
+    f.onload = function () { document.getElementById('cho').style.display = 'none'; };
+    document.body.appendChild(f);
+  })();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
