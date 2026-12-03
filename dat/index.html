@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<!-- Vỏ app ĐẶT HÀNG NÔNG VIỆT TIẾN – vỏ v1.0.1 (03/12/2026; 1.0.1: dải "Cài app" – MR VĂN 23:34). Không chứa link hộp thư, mã link hay dữ liệu: link Google + mã link
+<!-- Vỏ app ĐẶT HÀNG NÔNG VIỆT TIẾN – vỏ v1.0.2 (03/12/2026; 1.0.1: dải "Cài app" – MR VĂN 23:34; 1.0.2: trình duyệt không tự cài thì vẫn hiện dải + hướng dẫn). Không chứa link hộp thư, mã link hay dữ liệu: link Google + mã link
      riêng từng người đặt nằm trong đường dẫn MR VĂN gửi riêng (?u=…&k=…). Link đã thu hồi / khách đã tắt app thì trang Google không mở. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f6b35">
@@ -74,13 +74,18 @@
         : ['Bấm nút <b>⋮</b> (góc trên bên phải Zalo)', 'Chọn <b>Mở bằng trình duyệt</b> (Chrome)', 'Trong Chrome bấm lại nút <b>Cài app</b> ở dải xanh']);
       if (ios || xem === 'iphone') return huongDan('Cài app lên iPhone', ['Bấm nút <b>Chia sẻ</b> ⬆️ (ô vuông có mũi tên lên) ở thanh dưới Safari',
         'Kéo xuống, chọn <b>Thêm vào MH chính</b>', 'Bấm <b>Thêm</b> – biểu tượng <b>Đặt hàng NVT</b> hiện ngoài màn hình']);
-      huongDan('Cài app lên máy này', ['Bấm nút <b>⋮</b> hoặc <b>…</b> (góc trên bên phải trình duyệt)', 'Chọn <b>Cài đặt ứng dụng</b> / <b>Thêm vào màn hình chính</b>', 'Bấm <b>Cài đặt</b>']);
+      if (!/Mobi|Android/i.test(ua)) return huongDan('Cài app lên máy tính', /Edg\//.test(ua)
+        ? ['Bấm nút <b>…</b> (góc trên bên phải Edge)', 'Chọn <b>Ứng dụng</b> → <b>Cài đặt trang này dưới dạng ứng dụng</b>', 'Bấm <b>Cài đặt</b> – app có biểu tượng ngoài Desktop và thanh Start']
+        : ['Bấm nút <b>⋮</b> (góc trên bên phải Chrome)', 'Chọn <b>Truyền, lưu và chia sẻ</b> → <b>Cài đặt trang dưới dạng ứng dụng</b> (hoặc <b>Tạo lối tắt</b>, tick <b>Mở dưới dạng cửa sổ</b>)', 'Bấm <b>Cài đặt</b> – app có biểu tượng ngoài Desktop và thanh Start']);
+      huongDan('Cài app lên máy này', ['Bấm nút <b>⋮</b> hoặc <b>☰</b> / <b>…</b> (góc trên hoặc dưới bên phải trình duyệt)', 'Chọn <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b> / <b>Thêm trang vào</b> → <b>Màn hình chính</b>)', 'Bấm <b>Thêm</b> / <b>Cài đặt</b> – biểu tượng <b>Đặt hàng NVT</b> hiện ngoài màn hình']);
     };
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); cho = e; hien('📲 Cài app Đặt hàng NVT', 'Cài app'); });
     window.addEventListener('appinstalled', tat);
     if (zalo || xem === 'zalo') hien('📲 Cài app: mở bằng trình duyệt', 'Xem cách');
     else if (ios || xem === 'iphone') hien('📲 Cài app lên iPhone', 'Xem cách');
     else if (xem === 'android') hien('📲 Cài app Đặt hàng NVT', 'Cài app');
+    // máy Android / máy tính mà trình duyệt không tự đưa hộp cài (Samsung Internet, Cốc Cốc, Chrome chưa cho cài…): sau 3 giây vẫn hiện dải, bấm thì xem cách cài bằng tay (MR VĂN 03/12 23:42)
+    else setTimeout(function () { if (!cho && $('cai').style.display !== 'flex') hien('📲 Cài app Đặt hàng NVT', 'Xem cách'); }, 3000);
   })();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 </script>
