@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<!-- Vỏ app ĐẶT HÀNG NÔNG VIỆT TIẾN – vỏ v1.0.0 (03/12/2026). Không chứa link hộp thư, mã link hay dữ liệu: link Google + mã link
+<!-- Vỏ app ĐẶT HÀNG NÔNG VIỆT TIẾN – vỏ v1.0.1 (03/12/2026; 1.0.1: dải "Cài app" – MR VĂN 23:34). Không chứa link hộp thư, mã link hay dữ liệu: link Google + mã link
      riêng từng người đặt nằm trong đường dẫn MR VĂN gửi riêng (?u=…&k=…). Link đã thu hồi / khách đã tắt app thì trang Google không mở. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f6b35">
@@ -20,10 +20,25 @@
   #cho { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 17px system-ui, sans-serif; color: #1f6b35; text-align: center; padding: 20px; box-sizing: border-box; }
   #cho img { width: 130px; margin-bottom: 14px; border-radius: 24px; }
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+  /* dải Cài app: chỉ hiện khi CHƯA mở từ biểu tượng ngoài màn hình; đẩy trang đặt hàng xuống, không che */
+  #cai { position: fixed; left: 0; right: 0; top: 0; height: 46px; display: none; align-items: center; gap: 8px; padding: 0 8px 0 12px; box-sizing: border-box;
+    background: #1f6b35; color: #fff; font: 600 14px system-ui, sans-serif; z-index: 5; }
+  #cai span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #cai button { font: inherit; border: 0; border-radius: 8px; cursor: pointer; height: 34px; }
+  #caiNut { background: #fff; color: #1f6b35; padding: 0 14px; }
+  #caiTat { background: transparent; color: #fff; width: 34px; font-size: 20px; }
+  body.co-cai iframe { top: 46px; height: calc(100% - 46px); }
+  #hd { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: flex-end; justify-content: center; z-index: 9; font: 16px system-ui, sans-serif; }
+  #hd > div { background: #fff; color: #1b1f1a; width: 100%; max-width: 460px; border-radius: 16px 16px 0 0; padding: 18px 18px 22px; box-sizing: border-box; }
+  #hd b.t { display: block; font-size: 18px; color: #1f6b35; margin-bottom: 10px; }
+  #hd ol { margin: 0 0 14px; padding-left: 22px; line-height: 1.55; }
+  #hd button { width: 100%; height: 46px; border: 0; border-radius: 10px; background: #1f6b35; color: #fff; font: 700 16px system-ui, sans-serif; }
 </style>
 </head>
 <body>
 <div id="cho"><img src="icon-192.png" alt=""><div id="chu">Đang mở ĐẶT HÀNG NÔNG VIỆT TIẾN…</div></div>
+<div id="cai"><span id="caiChu">📲 Cài app Đặt hàng NVT</span><button id="caiNut">Cài app</button><button id="caiTat" aria-label="Ẩn">×</button></div>
+<div id="hd"><div><b class="t" id="hdTen">Cài app lên iPhone</b><ol id="hdBuoc"></ol><button id="hdOk">Đã hiểu</button></div></div>
 <script>
   (function () {
     var q = new URLSearchParams(location.search), u = q.get('u') || '', k = q.get('k') || '';
@@ -37,6 +52,35 @@
     f.src = u + '?k=' + encodeURIComponent(k);
     f.onload = function () { document.getElementById('cho').style.display = 'none'; };
     document.body.appendChild(f);
+  })();
+  // ===== dải "Cài app" (vỏ 1.0.1) =====
+  (function () {
+    var $ = function (i) { return document.getElementById(i); }, ua = navigator.userAgent || '';
+    var xem = new URLSearchParams(location.search).get('xem') || ''; // chỉ để xem thử giao diện: ?xem=android | iphone | zalo
+    var daCai = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    var an = false; try { an = localStorage.getItem('dat-cai-an') === '1'; } catch (e) {}
+    if ((daCai || an) && !xem) return;
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var zalo = /Zalo/i.test(ua), cho = null;
+    function hien(chu, nut) { $('caiChu').textContent = chu; $('caiNut').textContent = nut; $('cai').style.display = 'flex'; document.body.classList.add('co-cai'); }
+    function tat() { $('cai').style.display = 'none'; document.body.classList.remove('co-cai'); }
+    function huongDan(ten, buoc) { $('hdTen').textContent = ten; $('hdBuoc').innerHTML = buoc.map(function (b) { return '<li>' + b + '</li>'; }).join(''); $('hd').style.display = 'flex'; }
+    $('hdOk').onclick = function () { $('hd').style.display = 'none'; };
+    $('caiTat').onclick = function () { tat(); try { localStorage.setItem('dat-cai-an', '1'); } catch (e) {} };
+    $('caiNut').onclick = function () {
+      if (cho) { cho.prompt(); cho.userChoice.then(function (r) { if (r && r.outcome === 'accepted') tat(); cho = null; }); return; }
+      if (zalo || xem === 'zalo') return huongDan('Mở bằng trình duyệt để cài app', ios
+        ? ['Bấm nút <b>…</b> (góc trên bên phải Zalo)', 'Chọn <b>Mở bằng Safari</b> (hoặc Mở bằng trình duyệt)', 'Trong Safari bấm lại nút <b>Cài app</b> ở dải xanh']
+        : ['Bấm nút <b>⋮</b> (góc trên bên phải Zalo)', 'Chọn <b>Mở bằng trình duyệt</b> (Chrome)', 'Trong Chrome bấm lại nút <b>Cài app</b> ở dải xanh']);
+      if (ios || xem === 'iphone') return huongDan('Cài app lên iPhone', ['Bấm nút <b>Chia sẻ</b> ⬆️ (ô vuông có mũi tên lên) ở thanh dưới Safari',
+        'Kéo xuống, chọn <b>Thêm vào MH chính</b>', 'Bấm <b>Thêm</b> – biểu tượng <b>Đặt hàng NVT</b> hiện ngoài màn hình']);
+      huongDan('Cài app lên máy này', ['Bấm nút <b>⋮</b> hoặc <b>…</b> (góc trên bên phải trình duyệt)', 'Chọn <b>Cài đặt ứng dụng</b> / <b>Thêm vào màn hình chính</b>', 'Bấm <b>Cài đặt</b>']);
+    };
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); cho = e; hien('📲 Cài app Đặt hàng NVT', 'Cài app'); });
+    window.addEventListener('appinstalled', tat);
+    if (zalo || xem === 'zalo') hien('📲 Cài app: mở bằng trình duyệt', 'Xem cách');
+    else if (ios || xem === 'iphone') hien('📲 Cài app lên iPhone', 'Xem cách');
+    else if (xem === 'android') hien('📲 Cài app Đặt hàng NVT', 'Cài app');
   })();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 </script>
