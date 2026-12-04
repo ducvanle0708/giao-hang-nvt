@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<!-- Vỏ app ĐẶT HÀNG NÔNG VIỆT TIẾN – vỏ v1.0.3 (04/12/2026; 1.0.3: hướng dẫn riêng Android – ngăn Ứng dụng, Samsung khóa bố cục, Xiaomi quyền lối tắt; 1.0.1: dải "Cài app" – MR VĂN 23:34; 1.0.2: trình duyệt không tự cài thì vẫn hiện dải + hướng dẫn). Không chứa link hộp thư, mã link hay dữ liệu: link Google + mã link
+<!-- Vỏ app ĐẶT HÀNG NÔNG VIỆT TIẾN – vỏ v1.0.4 (04/12/2026; 1.0.4: Samsung Internet menu ⋮, không có mục Màn hình chờ = đang khóa bố cục; 1.0.3: hướng dẫn riêng Android – ngăn Ứng dụng, Samsung khóa bố cục, Xiaomi quyền lối tắt; 1.0.1: dải "Cài app" – MR VĂN 23:34; 1.0.2: trình duyệt không tự cài thì vẫn hiện dải + hướng dẫn). Không chứa link hộp thư, mã link hay dữ liệu: link Google + mã link
      riêng từng người đặt nằm trong đường dẫn MR VĂN gửi riêng (?u=…&k=…). Link đã thu hồi / khách đã tắt app thì trang Google không mở. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f6b35">
@@ -80,7 +80,7 @@
       // MR VĂN 04/12 09:07 "trên điện thoại androi sao không chuyển được biểu tượng app ra màn hình": hướng dẫn riêng Android – Chrome, Samsung Internet,
       // và 3 chỗ hay chặn biểu tượng: app cài vào ngăn Ứng dụng chứ không ra màn hình chờ, Samsung "Khóa bố cục Màn hình chờ", Xiaomi/Oppo chặn quyền "lối tắt màn hình chính"
       if (/Android/i.test(ua) || xem === 'android') return huongDan('Cài app lên điện thoại Android', [
-        /SamsungBrowser/i.test(ua) ? 'Bấm nút <b>☰</b> (góc dưới bên phải) → <b>Thêm trang vào</b> → <b>Màn hình chờ</b> → <b>Thêm</b>'
+        /SamsungBrowser/i.test(ua) ? 'Bấm nút <b>⋮</b> hoặc <b>☰</b> (góc dưới bên phải) → <b>Thêm trang vào</b> → <b>Màn hình chờ</b> → <b>Thêm</b>. Chỉ thấy <b>Đánh dấu / Các trang đã lưu</b> (KHÔNG có Màn hình chờ) = máy đang khóa màn hình chờ: làm bước 3 rồi thử lại, hoặc mở link bằng <b>Chrome</b>'
           : 'Bấm nút <b>⋮</b> (góc trên bên phải Chrome) → <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b>) → <b>Cài đặt</b> / <b>Thêm</b>',
         'Không thấy biểu tượng ngoài màn hình: vuốt lên mở <b>danh sách ứng dụng</b>, tìm <b>Đặt hàng NVT</b>, giữ ngón tay lên biểu tượng rồi kéo ra màn hình chính',
         'Máy <b>Samsung</b>: giữ ngón tay vào chỗ trống trên màn hình chính → <b>Cài đặt</b> → TẮT <b>Khóa bố cục Màn hình chờ</b>, BẬT <b>Thêm ứng dụng mới vào Màn hình chờ</b>, rồi làm lại bước 1',
