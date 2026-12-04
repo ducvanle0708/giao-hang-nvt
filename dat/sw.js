@@ -1,6 +1,6 @@
 // Vỏ app ĐẶT HÀNG NÔNG VIỆT TIẾN – vỏ v1.0.2
 // Chỉ lưu sẵn các file của vỏ (trang, biểu tượng) để mở nhanh. Đơn hàng bên trong luôn lấy mới từ Google.
-var BAN = 'vo-dat-1.0.2';
+var BAN = 'vo-dat-1.0.3';
 var FILE = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(BAN).then(function (c) { return c.addAll(FILE); }));
