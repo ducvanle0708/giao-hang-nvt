@@ -1,8 +1,9 @@
-# GH NVT – vỏ app giao hàng (v1.0.0)
+# GH NVT – vỏ app giao hàng (v2.0.1)
 
 Trang vỏ để cài app giao hàng Nông Việt Tiến lên màn hình điện thoại như một ứng dụng (toàn màn hình, có biểu tượng).
 
-- Kho này CHỈ chứa trang vỏ, biểu tượng và link app. Không có mã nguồn, không có dữ liệu.
+- Thư mục gốc: giao diện nhân viên (chạy được khi mất mạng), biểu tượng, link máy chủ. Không có phần quản lý, mã PIN, mã kết nối hay dữ liệu.
+- Không sửa tay index.html: dựng bằng `MA-NGUON/v2.0.1/vo/dong-goi.js` ở kho riêng tư.
 - App thật chạy trên Google Apps Script, đăng nhập bằng mã nhân viên + PIN.
 - Mã nguồn app ở kho riêng tư `ducvanle0708/app-giao-hang`.
 
